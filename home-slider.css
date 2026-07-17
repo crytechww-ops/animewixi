@@ -1,0 +1,208 @@
+/**
+ * AnimeWixi Pro Hero Slider
+ * Features: Dual-Image (Banner/Poster), Left-Aligned UI, and Bottom Indicators.
+ */
+
+.hero-slider {
+    position: relative;
+    height: 85vh;
+    min-height: 500px;
+    background: #000;
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+.slider-container {
+    height: 100%;
+    width: 100%;
+}
+
+.slider-item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center top;
+    background-image: var(--desktop-bg); /* يستخدم البانر افتراضياً */
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* محاذاة لليسار */
+}
+
+/* المحاذاة لليمين في اللغة العربية */
+html[dir="rtl"] .slider-item {
+    justify-content: flex-end;
+}
+
+.slider-item.active {
+    opacity: 1;
+    z-index: 10;
+}
+
+/* التظليل الذكي لجعل النص مقروءاً */
+.slider-item::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(11,12,16,1) 15%, rgba(11,12,16,0.6) 40%, transparent 100%);
+    z-index: 1;
+}
+
+html[dir="rtl"] .slider-item::before {
+    background: linear-gradient(to left, rgba(11,12,16,1) 15%, rgba(11,12,16,0.6) 40%, transparent 100%);
+}
+
+/* محتوى السلايدر */
+.slider-content {
+    position: relative;
+    z-index: 20;
+    width: 100%;
+}
+
+.slider-text-side {
+    max-width: 650px;
+    padding: 0 60px;
+    animation: fadeInSlide 0.8s ease-out;
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* البادجات والمعلومات */
+.slider-badges-pro {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.s-badge {
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-weight: 800;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.s-badge.score { background: #ffc107; color: #000; }
+.s-badge.status { background: var(--primary); color: #000; }
+.s-badge.season { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.1); }
+
+/* العنوان والوصف */
+.slider-title-pro {
+    font-size: 4.5rem;
+    font-weight: 900;
+    margin: 0 0 15px;
+    line-height: 1;
+    color: #fff;
+    text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.slider-genres-pro {
+    color: var(--primary);
+    font-weight: 700;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.slider-excerpt-pro {
+    color: var(--accent);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+/* مؤشرات الخطوط السفلية */
+.slider-indicators {
+    position: absolute;
+    bottom: 40px;
+    left: 60px; /* محاذاة مع النص */
+    display: flex;
+    gap: 12px;
+    z-index: 50;
+}
+
+html[dir="rtl"] .slider-indicators {
+    left: auto;
+    right: 60px;
+}
+
+.ind-line {
+    width: 45px;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: 0.4s ease;
+    border-radius: 2px;
+}
+
+.ind-line.active {
+    background: var(--primary);
+    width: 80px;
+    box-shadow: 0 0 15px var(--primary);
+}
+
+/* أزرار التنقل الجانبية (اختياري) */
+.slider-nav button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 30;
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.slider-nav button:hover { background: var(--primary); color: #000; }
+.prev-slide { left: 20px; display: none; } /* نخفيها لجمالية التصميم ونعتمد على الخطوط */
+.next-slide { right: 20px; display: none; }
+
+/* التجاوب مع الهاتف (Responsive) */
+@media (max-width: 768px) {
+    .slider-item {
+        background-image: var(--mobile-bg) !important;
+        justify-content: center;
+        text-align: center;
+        height: 80vh;
+    }
+    
+    .hero-slider { height: 80vh; }
+
+    .slider-item::before {
+        background: linear-gradient(to top, rgba(11,12,16,1) 20%, rgba(11,12,16,0.5) 100%);
+    }
+
+    .slider-text-side {
+        padding: 0 20px;
+        margin-top: 100px;
+    }
+
+    .slider-title-pro { font-size: 2.5rem; }
+    .slider-badges-pro { justify-content: center; }
+    
+    .slider-indicators {
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: 25px;
+    }
+    
+    html[dir="rtl"] .slider-indicators { right: auto; left: 50%; transform: translateX(-50%); }
+
+    .slider-excerpt-pro { font-size: 0.9rem; margin: 0 auto 25px; }
+}

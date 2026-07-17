@@ -1,0 +1,112 @@
+/*
+Theme Name: AnimeWixi
+Description: RTL support for AnimeWixi theme.
+*/
+
+body {
+    direction: rtl;
+    unicode-bidi: embed;
+    text-align: right;
+}
+
+/* التنسيقات العامة للـ Flexbox */
+.header-container,
+.footer-widgets,
+.footer-bottom,
+.search-overlay .container {
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+/* القائمة الرئيسية */
+.main-navigation ul {
+    display: flex;
+    padding: 0;
+    margin: 0;
+    flex-direction: row-reverse;
+}
+
+.main-navigation li {
+    margin-left: 20px;
+    margin-right: 0;
+}
+
+.main-navigation li:last-child {
+    margin-left: 0;
+}
+
+/* الهوامش والحواشي */
+.site-branding {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.header-actions {
+    margin-right: auto;
+    margin-left: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-direction: row-reverse;
+}
+
+/* عناصر الفوتر */
+.footer-column {
+    text-align: right;
+}
+
+.footer-genres-list {
+    padding-right: 0;
+}
+
+/* أيقونات البحث والقوائم */
+.search-box-container {
+    margin-left: 10px;
+    margin-right: 0;
+}
+
+/* أزرار التنقل (Pagination) */
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-direction: row-reverse;
+}
+
+/* تعديل أيقونات الرجوع والتقدم */
+.prev.page-numbers svg {
+    transform: rotate(180deg);
+}
+
+.next.page-numbers svg {
+    transform: rotate(180deg);
+}
+
+/* تحسين الخطوط العربية */
+body, input, button, select, textarea {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* محاذاة البحث السريع */
+.ajax-search-form {
+    direction: rtl;
+}
+
+#ajax-search-input {
+    padding: 10px 15px 10px 45px; /* حواشي للبحث في العربي */
+    text-align: right;
+}
+
+/* القائمة الجانبية (إن وجدت لاحقاً) */
+#secondary {
+    padding-right: 20px;
+    padding-left: 0;
+    border-right: 1px solid var(--bg-surface);
+    border-left: none;
+}
+
+/* زر العودة للأعلى */
+.scroll-to-top {
+    left: 30px;
+    right: auto;
+}

@@ -1,0 +1,441 @@
+/**
+ * AnimeWixi Layout & UI Components
+ */
+
+/* --- 1. Header & Navigation Fix --- */
+.site-header {
+    background-color: var(--bg-surface);
+    height: 80px; 
+    display: flex;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    border-bottom: 1px solid var(--bg-surface-light);
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.site-branding {
+    flex-shrink: 0;
+}
+
+.site-title {
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin: 0;
+    line-height: 1;
+}
+
+.main-navigation {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.main-navigation ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+
+.main-navigation a {
+    color: var(--accent);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.main-navigation a:hover {
+    color: var(--primary);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.action-btn {
+    background: var(--bg-surface-light);
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--text-main);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.action-btn:hover {
+    background: var(--primary);
+    color: var(--bg-body);
+}
+
+.header-avatar {
+    border-radius: 50%;
+    border: 2px solid var(--bg-surface-light);
+    transition: 0.3s;
+}
+
+.header-avatar:hover {
+    border-color: var(--primary);
+}
+
+.login-btn-pro {
+    background: var(--primary);
+    color: var(--bg-body);
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.login-btn-pro:hover {
+    background: #fff;
+}
+
+@media (max-width: 991px) {
+    .main-navigation {
+        display: none;
+    }
+}
+
+/* 2. Anime Grid & Cards */
+.content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.anime-card {
+    position: relative;
+    transition: var(--transition);
+}
+
+.anime-card:hover {
+    transform: translateY(-5px);
+}
+
+.anime-card .entry-title {
+    font-size: 0.9rem;
+    margin: 10px 0 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    height: 2.8em;
+}
+
+.aspect-ratio-box {
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 3. AJAX Search Overlay */
+.search-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(11, 12, 16, 0.95);
+    z-index: 2000;
+    display: none;
+    padding-top: 100px;
+}
+
+.search-overlay.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+.ajax-search-form {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.search-field {
+    width: 100%;
+    background: var(--bg-surface);
+    border: 2px solid var(--bg-surface-light);
+    padding: 15px 25px;
+    border-radius: 30px;
+    font-size: 1.2rem;
+    outline: none;
+}
+
+.search-field:focus {
+    border-color: var(--primary);
+}
+
+.search-results-grid {
+    max-width: 800px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+.search-result-item {
+    display: flex;
+    gap: 15px;
+    background: var(--bg-surface);
+    padding: 10px;
+    border-radius: var(--border-radius);
+}
+
+.result-thumb img {
+    width: 60px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.result-info h4 {
+    margin: 0 0 5px;
+    font-size: 1rem;
+}
+
+.result-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* 4. Scroll to Top */
+.scroll-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--primary);
+    color: var(--bg-body);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    z-index: 99;
+}
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .main-navigation {
+        display: none;
+    }
+    .search-results-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* الأقسام الرئيسية في الهوم */
+.home-section { margin-bottom: 50px; }
+.section-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 25px; 
+    border-bottom: 1px solid var(--bg-surface-light);
+    padding-bottom: 10px;
+}
+.section-title { font-size: 1.5rem; margin: 0; font-weight: 700; }
+.view-all-link { color: var(--primary); font-size: 0.9rem; font-weight: 600; }
+
+/* شبكة الحلقات (أفقية/مستطيلة) */
+.episodes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+.episode-card-mini .ep-card-thumb { border-radius: 8px; position: relative; }
+.ep-badge { position: absolute; top: 10px; left: 10px; background: var(--primary); color: #000; padding: 2px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 800; }
+.ep-card-meta { padding-top: 10px; }
+.ep-title { font-size: 0.95rem; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.anime-name { font-size: 0.8rem; color: var(--text-muted); }
+
+/* شبكة الأنميات (بوسترات عمودية) */
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 25px;
+}
+.anime-card-title { font-size: 0.95rem; margin: 10px 0 0; text-align: center; }
+
+/* تنسيق الفوتر */
+.site-footer {
+    background: var(--bg-surface);
+    padding: 60px 0 30px;
+    margin-top: 80px;
+    border-top: 1px solid var(--bg-surface-light);
+}
+
+.footer-widgets {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-column h3 {
+    color: var(--primary);
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+.footer-column ul li {
+    margin-bottom: 10px;
+}
+
+.footer-column ul li a {
+    color: var(--text-muted);
+}
+
+.footer-column ul li a:hover {
+    color: var(--primary);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    border-top: 1px solid var(--bg-surface-light);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .footer-widgets { grid-template-columns: 1fr; text-align: center; }
+}
+
+/* ============================================================
+   تنسيق بطاقة التقييم الاحترافي (AnimeWixi Star Fix)
+   ============================================================ */
+.score-tag-fixed {
+    position: absolute;
+    top: 10px;         /* نقلناها للأعلى لتبدو أوضح */
+    right: 10px;
+    background: rgba(0, 0, 0, 0.75); /* خلفية داكنة احترافية */
+    backdrop-filter: blur(5px);      /* تأثير زجاجي */
+    color: #ffc107;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 12px;
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    
+    display: flex !important;
+    align-items: center !important;
+    gap: 4px !important; /* مسافة متناسقة */
+    z-index: 10;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+/* ضبط حجم النجمة داخل الكارد */
+.score-tag-fixed .star-icon, 
+.score-tag-fixed span:first-child {
+    font-size: 10px; 
+    line-height: 1;
+    margin-bottom: 1px; /* موازنة بصرية */
+}
+
+/* التأكد من أن الحاوية الأب (البوستر) تسمح بظهور العناصر فوقها */
+.poster-ratio {
+    position: relative !important;
+}
+
+/* تنسيق حالة الأنمي (مستمر/منتهي) ليكون متناسقاً مع التقييم */
+.status-tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--primary);
+    color: #000;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    z-index: 10;
+}
+
+/* زر المشاهدة الاحترافي */
+.btn-pro-watch {
+    background: var(--primary);
+    color: var(--bg-body);
+    padding: 15px 40px;
+    border-radius: 50px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+.btn-pro-watch:hover {
+    background: #fff;
+    transform: translateY(-3px);
+}
+
+/* تبديل الصور في السلايدر */
+.slider-item {
+    background-image: var(--desktop-bg);
+    background-size: cover;
+    background-position: center top;
+}
+
+@media (max-width: 767px) {
+    .slider-item {
+        background-image: var(--mobile-bg) !important;
+        height: 80vh;
+    }
+    .slider-title { font-size: 2rem; }
+    .slider-badges .badge { font-size: 0.7rem; }
+}
+
+/* شبكات العرض */
+.episodes-pro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+}
+
+.anime-pro-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 25px;
+}

@@ -1,0 +1,195 @@
+/*
+Theme Name: AnimeWixi
+Theme URI: https://example.com/animewixi
+Author: AnimeWixi Team
+Author URI: https://example.com/
+Description: A high-performance, dark-themed WordPress theme for anime streaming and database management. Features ArtPlayer integration, multi-server support, and RTL compatibility.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.4
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: animewixi
+Domain Path: /languages
+Tags: dark, two-columns, right-sidebar, translation-ready, rtl-language-support, custom-menu, featured-images, flexible-header, post-formats, sticky-post
+*/
+
+/**
+ * Root Variables - Dark Modern UI
+ */
+:root {
+    /* الألوان الأساسية - تم إضافة درجات للعمق */
+    --bg-body: #0b0c10;
+    --bg-surface: #1f2833;
+    --bg-surface-light: #2c3531;
+    --primary: #66fcf1;
+    --primary-rgb: 102, 252, 241; /* لاستخدام الشفافية */
+    --primary-hover: #45a29e;
+    --accent: #c5c6c7;
+    --text-main: #ffffff;
+    --text-muted: #9da5b1;
+    
+    /* متغيرات إضافية للاحترافية */
+    --shadow-sm: 0 2px 4px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.5);
+    --glass: rgba(31, 40, 51, 0.8);
+    
+    --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --border-radius: 12px; /* زوايا أكثر نعومة */
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); /* انيميشن أكثر سلاسة */
+    --container-width: 1400px; /* توسيع الحاوية قليلاً للشاشات الكبيرة */
+    --header-height: 80px;
+}
+
+/* تحسين التمرير */
+html {
+    scroll-behavior: smooth;
+}
+
+/* تخصيص السكرول بار (Scrollbar) */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-body);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-surface-light);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: 15px; /* تصغير الخط قليلاً يعطي طابعاً سينمائياً */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    word-wrap: break-word;
+}
+
+/* تحسين الصور لتبدو احترافية */
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    border-radius: inherit; /* لتأخذ انحناء الأب */
+    transition: transform 0.5s ease;
+}
+
+/* تأثير التحميل (Skeleton Loader) للبوسترات */
+.aspect-ratio-box {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(110deg, #1f2833 8%, #2c3531 18%, #1f2833 33%);
+    background-size: 200% 100%;
+    animation: shine 1.5s linear infinite;
+}
+
+@keyframes shine {
+    to { background-position-x: -200%; }
+}
+/**
+ * Reset & Base Styles
+ */
+*, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--bg-body);
+    color: var(--text-main);
+    font-family: var(--font-main);
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+ul, ol {
+    padding: 0;
+    list-style: none;
+    margin: 0;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+    font-size: inherit;
+    background: transparent;
+    border: none;
+    color: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+.container {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* RTL Support Logic via CSS Logical Properties */
+html[dir="rtl"] body {
+    text-align: right;
+    direction: rtl;
+}
+
+.screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    width: 1px;
+    word-wrap: normal !important;
+}
+
+/* Performance: Image Aspect Ratio placeholders */
+.aspect-ratio-box {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--bg-surface);
+}
+
+.aspect-ratio-box img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.poster-ratio {
+    aspect-ratio: 2/3;
+}
+
+.episode-ratio {
+    aspect-ratio: 16/9;
+}
